@@ -1,0 +1,210 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа 1 - Введение в веб-разработку</title>
+        <style>
+            * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            }
+
+            body {
+            font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            }
+
+            .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            }
+
+            .header {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+            }
+
+            .header h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            }
+
+            .header p {
+            color: #6c757d;
+            font-size: 1.1rem;
+            }
+
+            .content {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            }
+
+            .content h2 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            }
+
+            .content h3 {
+            color: #34495e;
+            margin: 1.5rem 0 1rem;
+            }
+
+            .content ul {
+            margin: 0 0 1rem 1.5rem;
+            }
+
+            .content li {
+            margin-bottom: 0.5rem;
+            }
+
+            .navigation {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            }
+
+            .nav-button {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            margin: 0 0.5rem;
+            background: #3498db;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background 0.3s;
+            }
+
+            .nav-button:hover {
+            background: #2980b9;
+            }
+
+            .nav-button.active {
+            background: #e74c3c;
+            }
+
+            .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+            }
+
+            .feature {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            }
+
+            .feature h4 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            }
+
+            .tech-stack {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+            }
+
+            .tech-item {
+            background: #3498db;
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            }
+
+            @media (max-width: 768px) {
+                .container {
+                    padding: 1rem;
+                }
+
+                .header h1 {
+                    font-size: 2rem;
+                }
+
+                .features {
+                    grid-template-columns: 1fr;
+            }
+            }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Лабораторная работа 1</h1>
+            <p>Введение в веб-разработку</p>
+        </div>
+
+        <div class="content">
+            <h2>Цель работы</h2>
+            <p>Изучить основы веб-разработки, познакомиться с базовыми технологиями и создать первую веб-страницу.</p>
+
+            <h2>Задачи</h2>
+            <ul>
+                <li>Реализовать скрипт, который уведомит о полной загрузке страницы</li>
+                <li>Реализовать кнопку счетчик, которая будет увеличивать счетчик на "1" и вывести его значение на страницу (button onclick)</li>
+                <li>Реализовать кнопку счетчик, которая будет уменьшать счетчик на "1" реализовать с помощью listener click</li>
+                <li>Реализовать форму аутентификации пользователя ("form")</li>
+                <ul>
+                    <li>Реализовать скрипт очистки данных формы</li>
+                    <li>Реализовать скрипт отправки данных формы с помощью listener submit.</li>
+                    <li>Без отправки на сервер провести валидацию введенных данных, если login=="admin" & pass=="admin" вывести сообщение об успехе, иначе сообщение о неуспехе</li>
+                    <li>Реализовать скрипт сохранения учетных данных и автоподстановку оных с помощью localStorage</li>
+                </ul>
+            </ul>
+
+            <h2>Используемые технологии</h2>
+            <div class="tech-stack">
+                <span class="tech-item">HTML5</span>
+                <span class="tech-item">CSS3</span>
+                <span class="tech-item">JavaScript (базовый)</span>
+                <span class="tech-item">VS Code</span>
+            </div>
+
+            <h2>Основные темы</h2>
+            <div class="features">
+                <div class="feature">
+                    <h4> Семантическая разметка</h4>
+                    <p>Изучение правильного использования HTML5 тегов для создания структурированного контента.</p>
+                </div>
+                <div class="feature">
+                    <h4> Основы стилизации</h4>
+                    <p>Применение CSS для оформления элементов, создания макетов и адаптивного дизайна.</p>
+                </div>
+                <div class="feature">
+                    <h4> Инструменты разработки</h4>
+                    <p>Работа с браузерными инструментами разработчика и редактором кода.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <a href="/" class="nav-button">🏠 Главная</a>
+            <a href="/lab2.html" class="nav-button">📝 Лабораторная 2</a>
+            <a href="/lab3.html" class="nav-button">⚛️ Лабораторная 3</a>
+        </div>
+    </div>
+</body>
+</html>
