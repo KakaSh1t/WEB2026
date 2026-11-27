@@ -1,0 +1,2 @@
+cd "C:\lab9"
+npm test -- --watchAll=false --runInBand
