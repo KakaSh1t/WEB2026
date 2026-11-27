@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа 1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+
+        <div id="loadNotification" class="load-notification">
+            Страница полностью загружена!
+        </div>
+
+        <div class="header">
+            <h1>Лабораторная работа 1</h1>
+            <h2>Счетчик и форма аутентификации</h2>
+        </div>
+
+        <div class="card">
+            <h3>Счетчик</h3>
+            <div class="counter-section">
+                <div class="counter-display" id="counterValue">0</div>
+                <div class="btn-group">
+                    <button class="btn btn-increment" onclick="incrementCounter()">
+                        Увеличить (+1)
+                    </button>
+                    <button class="btn btn-decrement" id="decrementBtn">
+                        Уменьшить (-1)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Форма аутентификации</h3>
+            <form id="authForm">
+                <div class="form-group">
+                    <label for="login">Логин:</label>
+                    <input type="text" id="login" name="login" placeholder="Введите логин" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Пароль:</label>
+                    <input type="password" id="password" name="password" placeholder="Введите пароль" required>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-clear" onclick="clearForm()">
+                        Очистить форму
+                    </button>
+                    <button type="submit" class="btn btn-submit">
+                        Войти
+                    </button>
+                </div>
+            </form>
+
+            <div id="authMessage" class="message"></div>
+
+            <div class="features">
+                <div class="feature">
+                    <strong>Тестовые данные:</strong> login: admin, password: admin
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        window.addEventListener('load', function() {
+            const notification = document.getElementById('loadNotification');
+            notification.style.display = 'block';
+
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 4000);
+        });
+
+        let counter = 0;
+        const counterDisplay = document.getElementById('counterValue');
+
+        function updateCounterDisplay() {
+            counterDisplay.textContent = counter;
+        }
+
+        function incrementCounter() {
+            counter++;
+            updateCounterDisplay();
+        }
+
+        document.getElementById('decrementBtn').addEventListener('click', function() {
+            counter--;
+            updateCounterDisplay();
+        });
+
+        const authForm = document.getElementById('authForm');
+        const authMessage = document.getElementById('authMessage');
+
+        window.addEventListener('load', function() {
+            const savedLogin = localStorage.getItem('savedLogin');
+            const savedPassword = localStorage.getItem('savedPassword');
+
+            if (savedLogin && savedPassword) {
+                document.getElementById('login').value = savedLogin;
+                document.getElementById('password').value = savedPassword;
+            }
+        });
+
+        function clearForm() {
+            authForm.reset();
+            authMessage.style.display = 'none';
+        }
+
+        authForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const login = document.getElementById('login').value.trim();
+            const password = document.getElementById('password').value.trim();
+
+            if (login === 'admin' && password === 'admin') {
+                showMessage('Успешная авторизация!', 'success');
+
+                localStorage.setItem('savedLogin', login);
+                localStorage.setItem('savedPassword', password);
+
+            } else {
+                showMessage('Ошибка: неверный логин или пароль!', 'error');
+
+                localStorage.removeItem('savedLogin');
+                localStorage.removeItem('savedPassword');
+            }
+        });
+
+        let messageTimer = null;
+
+        function showMessage(text, type) {
+            clearTimeout(messageTimer);
+
+            authMessage.textContent = text;
+            authMessage.className = `message ${type}`;
+            authMessage.style.display = 'block';
+
+            messageTimer = setTimeout(() => {
+                authMessage.style.display = 'none';
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
